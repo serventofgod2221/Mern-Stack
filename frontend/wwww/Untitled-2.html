@@ -1,0 +1,92 @@
+{# <div class="container">
+  <header class="page-header">
+    <div class="page-title">Products</div>
+    <button class="add-button" type="button" (click)="openModal()">+ Add</button>
+  </header>
+
+  <div class="page-content">
+    <div class="search-container">
+      <label class="search-label" for="product-search">Search products</label>
+      <input
+        id="product-search"
+        class="search-field"
+        type="text"
+        [value]="searchQuery"
+        (input)="onSearchChange($event.target.value)"
+        placeholder="Search for card"
+      />
+    </div>
+
+    <div class="card-container">
+      <ng-container *ngIf="items$ | async as items; else noItems">
+        <div *ngFor="let item of items" class="product-card">
+          <div class="card-title">{{ item.title }}</div>
+          <div class="card-description">{{ item.description }}</div>
+          <div class="card-actions">
+            <button type="button" (click)="openModal(item)">Edit</button>
+            <button type="button" (click)="onDelete(item.id!)">Delete</button>
+          </div>
+        </div>
+      </ng-container>
+      <ng-template #noItems>
+        <div class="empty-state">No products found.</div>
+      </ng-template>
+    </div>
+
+    <div class="load-more-container" *ngIf="showLoadMore$ | async">
+      <button
+        class="load-more-btn"
+        type="button"
+        (click)="loadMore()"
+        [disabled]="loading$ | async"
+      >
+        {{ (loading$ | async) ? 'Loading...' : 'Load More' }}
+      </button>
+    </div>
+  </div>
+
+  <footer class="app-footer">© Your Company</footer>
+
+  <div *ngIf="isModalOpen" class="modal-overlay">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2>{{ editingItem ? 'Edit Product' : 'Add a New Product' }}</h2>
+        <button type="button" class="close-button" (click)="closeModal()">×</button>
+      </div>
+
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+        <label for="title">Title</label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="Enter product title"
+          maxlength="100"
+        />
+
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Enter product description"
+          maxlength="255"
+        ></textarea>
+
+        <div class="btn-container">
+          <button
+            type="submit"
+            class="form-control btn btn-submit"
+            [disabled]="productForm.invalid"
+          >
+            {{ editingItem ? 'Update' : 'Add' }} Product
+          </button>
+          <button type="button" class="form-control btn btn-reset" (click)="closeModal()">
+            Close
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div> #}
+
+<!-- src/app/components/product/product.component.html -->

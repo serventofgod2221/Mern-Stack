@@ -1,0 +1,16 @@
+@if (isOpen) {
+  <div class="backdrop" (click)="onBackdropClick()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ modalTitle }}</h2>
+        <button (click)="close()">✖</button>
+      </div>
+
+      <div class="modal-body">
+        <ng-content></ng-content>
+      </div>
+
+      <div class="modal-footer"></div>
+    </div>
+  </div>
+}

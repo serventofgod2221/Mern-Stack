@@ -1,0 +1,128 @@
+<div class="app-header-container" [ngStyle]="{ 'background-color': headerBackground }">
+  <header class="App-header">
+    <div class="header-nav">
+      <!-- Logo -->
+      <div class="App-logo">
+        <a href="/">
+          <img src="/assets/images/mini-loop.svg" alt="logo" />
+        </a>
+      </div>
+
+      <!-- Help -->
+      <div class="help-question-container">
+        <div class="i-icon">
+          <img [src]="iIcon" alt="Info Icon" />
+        </div>
+        <div class="help-content">Need Help?</div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav-bar">
+        <!-- MOBILE -->
+        <ng-container *ngIf="isMobile; else desktopNav">
+          <button class="dropdown-btn" (click)="toggleMenu()">
+            <img src="assets/images/dropdown_menum.png" alt="menu" />
+          </button>
+
+          <div class="dropdown-menu" *ngIf="menuOpen">
+            <!-- USER LOGGED IN -->
+            <ng-container *ngIf="user; else mobileGuest">
+              <app-header-link url="/home" [iconSrc]="homeIcon" title="Homepage"></app-header-link>
+              <app-header-link
+                url="/product"
+                [iconSrc]="focusIcon"
+                title="Focus Point"
+              ></app-header-link>
+              <app-header-link
+                url="/rewards"
+                [iconSrc]="rewardIcon"
+                title="Rewards"
+              ></app-header-link>
+              <app-header-link
+                url="/profile"
+                [iconSrc]="profileIcon"
+                title="Profile"
+              ></app-header-link>
+              <app-header-link
+                url="/statistics"
+                [iconSrc]="statisticIcon"
+                title="My Statistics"
+              ></app-header-link>
+              <app-header-link
+                url="/pricing"
+                [iconSrc]="pricingIcon"
+                title="Pricing"
+              ></app-header-link>
+
+              <button class="App-link logout-link" (click)="logout()">
+                <img [src]="logoutIcon" class="icon" alt="logout-icon" />
+                Log out
+              </button>
+            </ng-container>
+
+            <!-- GUEST MOBILE -->
+            <ng-template #mobileGuest>
+              <a href="/login" class="App-link login-link">Log In</a>
+              <a href="/signup" class="App-link">Sign Up</a>
+            </ng-template>
+          </div>
+        </ng-container>
+
+        <!-- DESKTOP -->
+        <ng-template #desktopNav>
+          <ng-container *ngIf="user; else guestNav">
+            <div class="nav-container">
+              <app-header-link url="/home" [iconSrc]="homeIcon" title="Homepage"></app-header-link>
+              <app-header-link
+                url="/product"
+                [iconSrc]="focusIcon"
+                title="Focus Point"
+              ></app-header-link>
+              <app-header-link
+                url="/rewards"
+                [iconSrc]="rewardIcon"
+                title="Rewards"
+              ></app-header-link>
+              <app-header-link
+                url="/profile"
+                [iconSrc]="profileIcon"
+                title="Profile"
+              ></app-header-link>
+              <app-header-link
+                url="/statistics"
+                [iconSrc]="statisticIcon"
+                title="My Statistics"
+              ></app-header-link>
+              <app-header-link
+                url="/pricing"
+                [iconSrc]="pricingIcon"
+                title="Pricing"
+              ></app-header-link>
+            </div>
+          </ng-container>
+
+          <ng-template #guestNav>
+            <div class="nav-container"></div>
+          </ng-template>
+        </ng-template>
+      </nav>
+
+      <!-- AUTH (desktop only) -->
+      <div *ngIf="!isMobile" class="auth-link-container">
+        <ng-container *ngIf="user; else guestAuth">
+          <button class="App-link logout-link" (click)="logout()">
+            <div class="icon-container">
+              <img [src]="logoutIcon" class="icon" alt="logout-icon" />
+            </div>
+            Log out
+          </button>
+        </ng-container>
+
+        <ng-template #guestAuth>
+          <a href="/login" class="App-link login-link">Log In</a>
+          <a href="/signup" class="App-link signup-link">Sign Up</a>
+        </ng-template>
+      </div>
+    </div>
+  </header>
+</div>

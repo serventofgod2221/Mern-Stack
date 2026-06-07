@@ -1,0 +1,64 @@
+<div class="container signup-container">
+  <app-header></app-header>
+  <div class="left-panel">
+    <div class="loop2earn">
+      <img src="/assets/images/loop2earn.png" alt="Loop image" />
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="form-container">
+      <h1 class="title">Create Account</h1>
+      <p class="content">
+        Provide necessary information to proceed with registration or sign up with social media.
+      </p>
+      <form id="signupForm" class="form-content" [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <div class="form-control-container">
+            <app-text-field
+              (notify)="form.patchValue({ username: $event })"
+              [placeholder]="userPlaceholder"
+              [className]="userClassName"
+              [type]="userInputType"
+              [icon]="userIcon"
+            ></app-text-field>
+          </div>
+          <div class="form-control-container">
+            <app-text-field
+              (notify)="form.patchValue({ email: $event })"
+              [placeholder]="passwordPlaceholder"
+              [className]="userClassName"
+              [type]="emailInputType"
+              [icon]="mailIcon"
+            ></app-text-field>
+          </div>
+
+          <div class="form-control-container">
+            <app-text-field
+              (notify)="form.patchValue({ phone: $event })"
+              [placeholder]="phonePlaceholder"
+              [className]="userClassName"
+              [type]="userInputType"
+              [icon]="phoneIcon"
+            ></app-text-field>
+          </div>
+
+          <div class="form-control-container">
+            <app-text-field
+              (notify)="form.patchValue({ password: $event })"
+              [placeholder]="passwordPlaceholder"
+              [className]="userClassName"
+              [type]="passwordInputType"
+              [icon]="lockIcon"
+            ></app-text-field>
+          </div>
+
+          <button class="form-control btn btn-submit" type="submit" [disabled]="form.invalid">
+            Proceed
+          </button>
+          <a class="form-control btn btn-reset" href="/login">I already have an account</a>
+        </div>
+      </form>
+    </div>
+    <app-auth-footer></app-auth-footer>
+  </div>
+</div>

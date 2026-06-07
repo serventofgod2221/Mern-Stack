@@ -1,0 +1,130 @@
+<div class="user-container">
+  <h2>User Management</h2>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="alert alert-error">
+    {{ error }}
+    <button (click)="clearError()" class="close-btn">&times;</button>
+  </div>
+
+  <!-- Add User Form -->
+  <div class="form-section">
+    <h3>Add New User</h3>
+    <div class="form-group">
+      <input
+        type="text"
+        [(ngModel)]="newUser.name"
+        placeholder="Name *"
+        class="form-control"
+        [disabled]="loading"
+      />
+      <input
+        type="email"
+        [(ngModel)]="newUser.email"
+        placeholder="Email *"
+        class="form-control"
+        [disabled]="loading"
+      />
+      <select [(ngModel)]="newUser.role" class="form-control" [disabled]="loading">
+        <option value="User">User</option>
+        <option value="Admin">Admin</option>
+        <option value="Moderator">Moderator</option>
+      </select>
+      <button (click)="addUser()" class="btn btn-primary" [disabled]="loading">
+        {{ loading ? 'Adding...' : 'Add User' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Edit User Form -->
+  <div *ngIf="selectedUser" class="form-section">
+    <h3>Edit User</h3>
+    <div class="form-group">
+      <input
+        type="text"
+        [(ngModel)]="selectedUser.name"
+        placeholder="Name"
+        class="form-control"
+        [disabled]="loading"
+      />
+      <input
+        type="email"
+        [(ngModel)]="selectedUser.email"
+        placeholder="Email"
+        class="form-control"
+        [disabled]="loading"
+      />
+      <select [(ngModel)]="selectedUser.role" class="form-control" [disabled]="loading">
+        <option value="User">User</option>
+        <option value="Admin">Admin</option>
+        <option value="Moderator">Moderator</option>
+      </select>
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" [(ngModel)]="selectedUser.isActive" [disabled]="loading" />
+          Active
+        </label>
+      </div>
+      <button (click)="updateUser()" class="btn btn-success" [disabled]="loading">
+        {{ loading ? 'Updating...' : 'Update' }}
+      </button>
+      <button (click)="cancelEdit()" class="btn btn-secondary" [disabled]="loading">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Users List -->
+  <div class="users-list">
+    <h3>Users List ({{ users.length }})</h3>
+    <div *ngIf="users.length === 0 && !loading" class="no-data">
+      No users found. Add your first user!
+    </div>
+    <table class="user-table" *ngIf="users.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role }}</td>
+          <td>
+            <span [class]="user.isActive ? 'status-active' : 'status-inactive'">
+              {{ user.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td>
+            <button (click)="editUser(user)" class="btn btn-sm btn-warning" [disabled]="loading">
+              Edit
+            </button>
+            <button
+              (click)="deleteUser(user.id)"
+              class="btn btn-sm btn-danger"
+              [disabled]="loading"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

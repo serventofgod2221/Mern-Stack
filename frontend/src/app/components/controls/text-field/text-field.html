@@ -1,0 +1,13 @@
+<div [ngClass]="['form-control', className]">
+  <div class="icon-container" *ngIf="isIcon">
+    <img [src]="icon" class="icon" alt="icon" />
+    <div class="divider"></div>
+  </div>
+
+  <input
+    [type]="type"
+    [placeholder]="placeholder"
+    class="form-control-input"
+    (input)="onInput($event)"
+  />
+</div>

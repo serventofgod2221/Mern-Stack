@@ -1,0 +1,36 @@
+.app-auth-footer {
+  width: 100%;
+  height: 126px;
+  position: fixed;
+  opacity: 1;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(181.71deg, #f6e8ea -5%, #f9f0e6 37.12%, #f49e6d 143.7%);
+  border-radius: 17px 17px 0 0;
+}
+
+.footer-container {
+  margin-left: 20%;
+  width: 376px;
+
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+}
+
+.instagram-link {
+  display: block !important;
+}
+
+.firefox-link {
+  display: none !important;
+}
+@media screen and (max-width: 1024px) {
+  .footer-container {
+    width: auto;
+    margin: auto;
+  }
+}

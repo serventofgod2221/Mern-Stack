@@ -1,0 +1,75 @@
+<div class="container">
+  <app-header></app-header>
+  <div class="page-container">
+    <div class="page-header">
+      <button class="add-button" (click)="addProduct()">+ Add Product</button>
+    </div>
+    <div class="page-content">
+      <div class="search-container">
+        <div class="search-content">
+          <div className="search-label">Select your Focus</div>
+          <div class="form-control">
+            <div class="icon-container">
+              <img src="/assets/images/search-refraction.png" class="icon" alt="icon" />
+              <div class="divider"></div>
+            </div>
+            <input
+              type="text"
+              class="form-control-input"
+              [formControl]="searchControl"
+              placeholder="Search products..."
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="card-container">
+        <div *ngFor="let product of products$ | async" class="product-card">
+          <app-product-card [item]="product" (edit)="openEditModal($event)"></app-product-card>
+        </div>
+      </div>
+
+      <div class="load-more-container">
+        <button class="load-more-btn" *ngIf="hasMore$ | async" (click)="handleLoadMore()">
+          Load More
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <app-modal [isOpen]="isModalOpen" [modalTitle]="modalTitle" (onClose)="handleClose()">
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form-container">
+      <div>
+        <div class="form-control">
+          <input
+            type="text"
+            class="form-control-input"
+            formControlName="title"
+            placeholder="Title"
+          />
+        </div>
+
+        @if (submitted && f['title'].errors?.['required']) {
+          <div>Title is required</div>
+        }
+      </div>
+      <div>
+        <div class="form-control">
+          <input
+            type="text"
+            class="form-control-input"
+            formControlName="description"
+            placeholder="Description"
+          />
+        </div>
+        @if (submitted && f['description'].errors?.['required']) {
+          <div>Description is required</div>
+        }
+      </div>
+      <button type="submit">{{ selectedProduct ? 'Update' : 'Add' }} Product</button>
+      <button type="button" (click)="handleClose()">Close</button>
+    </form>
+  </app-modal>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,45 @@
+<div class="container">
+  <app-header></app-header>
+  <div class="left-panel login-left-panel">
+    <div class="loop2earn">
+      <img src="assets/images/loop2earn.png" alt="Loop image" />
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="form-container">
+      <h1 class="title">Welcome Back</h1>
+      <div class="content">Go ahead and log in. Get access to your incredible account!</div>
+      <form id="loginForm" class="form-content" [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <app-text-field
+            (notify)="form.patchValue({ username: $event })"
+            [placeholder]="userPlaceholder"
+            [className]="userClassName"
+            [type]="userInputType"
+            [icon]="userIcon"
+          ></app-text-field>
+        </div>
+
+        <div class="form-control-container">
+          <app-text-field
+            (notify)="form.patchValue({ password: $event })"
+            [placeholder]="passwordPlaceholder"
+            [className]="userClassName"
+            [type]="passwordInputType"
+            [icon]="lockIcon"
+          ></app-text-field>
+
+          <button
+            class="form-control btn btn-login btn-submit"
+            type="submit"
+            [disabled]="form.invalid"
+          >
+            Log In
+          </button>
+          <button class="form-control btn btn-reset" type="button">I forget my password</button>
+        </div>
+      </form>
+    </div>
+    <app-auth-footer></app-auth-footer>
+  </div>
+</div>

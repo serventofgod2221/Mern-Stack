@@ -1,0 +1,28 @@
+<!-- features/focus-points/focus-point-card.component.html -->
+<div class="i-icon">
+  <img src="assets/images/i.png" alt="Info Icon" />
+</div>
+
+<div class="card-title">{{ item.title }}</div>
+
+<div class="card-overview-container">
+  <div class="card-overview-item">
+    <img src="assets/images/users.png" class="card-overview-icon" alt="Users" />
+    <div class="card-overview-title">1,234</div>
+  </div>
+  <div class="card-overview-item">
+    <img
+      src="assets/images/FIZZ.png"
+      class="card-overview-icon card-overview-icon-fizz"
+      alt="FIZZ"
+    />
+    <div class="card-overview-title">1000</div>
+  </div>
+</div>
+
+<div class="card-footer">
+  <div class="card-footer-content">{{ item.description }}</div>
+  <button (click)="onEdit()" class="card-footer-btn">
+    <img src="assets/images/arrow-narrow-right.png" alt="View Details" />
+  </button>
+</div>
